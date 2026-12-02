@@ -6,18 +6,18 @@ sudo apt install -y zabbix-server-mysql zabbix-frontend-php zabbix-nginx-conf za
 
 sudo mysql -u root <<MYSQL_SCRIPT
 create database zabbix character set utf8mb4 collate utf8mb4_bin;
-create user zabbix@localhost identified by 'password';
+create user zabbix@localhost identified by 'YOUR_ZABBIX_DB_PASSWORD';
 grant all privileges on zabbix.* to zabbix@localhost;
 set global log_bin_trust_function_creators = 1;
 MYSQL_SCRIPT
 
-zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p'password' zabbix
+zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p'YOUR_ZABBIX_DB_PASSWORD' zabbix
 
 sudo mysql -u root <<MYSQL_SCRIPT
 set global log_bin_trust_function_creators = 0;
 MYSQL_SCRIPT
 
-sudo sed -i "s/^# DBPassword=.*/DBPassword=password/" /etc/zabbix/zabbix_server.conf
+sudo sed -i "s/^# DBPassword=.*/DBPassword=YOUR_ZABBIX_DB_PASSWORD/" /etc/zabbix/zabbix_server.conf
 
 sudo sed -i -e 's/^#\s*listen\s*8080;/listen 80;/' -e 's/^#\s*server_name\s*example.com;/server_name 192.168.1.170;/' /etc/zabbix/nginx.conf
 
